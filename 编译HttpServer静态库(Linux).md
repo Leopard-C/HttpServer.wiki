@@ -1,7 +1,3 @@
----
-title: 编译`HttpServer`静态库(Linux)
----
-
 ## 1 编译安装`Boost` (如果已安装请跳过)
 
 ```shell

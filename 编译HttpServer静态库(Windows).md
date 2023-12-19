@@ -1,7 +1,3 @@
----
-title: 编译`HttpServer`静态库(Windows)
----
-
 ## 1 编译安装`Boost` (如果已安装请跳过)
 
 下载boost 1.73.0版本源码：https://boostorg.jfrog.io/artifactory/main/release/1.73.0/source/boost_1_73_0.tar.gz
