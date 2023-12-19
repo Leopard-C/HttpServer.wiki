@@ -10,7 +10,11 @@
 
 基于 `Boost.Beast` 实现的跨平台、高性能的HTTP服务器。
 
-## 目录
+## 内部处理流程
+
+![HttpServer](assets/HttpServer.drawio.png)
+
+## Wiki目录
 
 + 编译`HttpServer`静态库
     + Windows平台
@@ -19,6 +23,7 @@
     + 配置日志
     + 初始化HTTP服务器
     + 配置路由
-    + 配置请求、响应拦截器
-    + 启动服务器
+    + 请求拦截器(可选)
+    + 响应拦截器(可选)
+    + 启动、停止服务器
 + 关于`server-assistant.py`脚本
