@@ -1,4 +1,4 @@
-# Http Server
+# Http Server Wiki
 
 <p align="center">
   <img alt="C++11" src="https://img.shields.io/badge/Language-C++11-brightgreen" />
@@ -10,14 +10,14 @@
 
 基于 `Boost.Beast` 实现的跨平台、高性能的HTTP服务器。
 
-## Wiki目录
+## 目录
 
 + 编译`HttpServer`静态库
     + Windows平台
     + Linux平台
 + 如何使用
     + 配置日志
-    + 初始化服务器
+    + 初始化HTTP服务器
     + 配置路由
     + 配置请求、响应拦截器
     + 启动服务器
