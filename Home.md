@@ -12,7 +12,7 @@
 
 ## Wiki目录
 
-+ 编译`HttpServer`静态库和示例程序
++ 编译`HttpServer`静态库
     + Windows平台
     + Linux平台
 + 如何使用

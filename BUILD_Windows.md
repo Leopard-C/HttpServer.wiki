@@ -1,7 +1,6 @@
-# 编译 HttpServer 静态库及示例程序 (Windows)
-
-+ [Linux](./BUILD_Linux.md)
-+ Windows
+---
+title: 编译`HttpServer`静态库(Windows)
+---
 
 ## 1 编译安装`Boost` (如果已安装请跳过)
 
