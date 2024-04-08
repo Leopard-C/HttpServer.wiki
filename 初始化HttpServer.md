@@ -1,20 +1,20 @@
-`HttpServer`的构造函数如下：
+`HttpServer`构造函数签名如下：
 
 ```cpp
-HttpServer(const HttpServerConfig& config);
+HttpServer(const HttpServerConfig& config, std::shared_ptr<ILogger> logger = nullptr);
 ```
 
-需要传递一个`HttpServerConfig`参数，即服务器配置。
+参数`config`为服务器配置，参数`logger`为日志记录器。
 
 ## 1. 配置项
 
 ### 1.1 工作线程数量
 
-初始化服务器时确定，运行期间不能修改。线程数量越多，支持越高的并发请求。
+初始化服务器时确定，<font color="red">运行期间不能修改</font>。线程数量越多，支持越高的并发请求。
 
 ```cpp
-unsigned int num_threads() const { return num_threads_; }
-void set_num_threads(unsigned int num_threads) { num_threads_ = num_threads; }
+unsigned int num_threads() const;
+void set_num_threads(unsigned int num_threads);
 ```
 
 ### 1.2 IP地址
@@ -22,8 +22,9 @@ void set_num_threads(unsigned int num_threads) { num_threads_ = num_threads; }
 默认值`0.0.0.0`
 
 ```cpp
-const std::string& ip() const { return ip_; }
-void set_ip(const std::string& ip) { ip_ = ip; }
+const std::string& ip() const;
+void set_ip(const std::string& ip);
+void set_address(const std::string& ip, unsigned int port);
 ```
 
 ### 1.3 端口
@@ -31,8 +32,8 @@ void set_ip(const std::string& ip) { ip_ = ip; }
 默认值`8099`
 
 ```cpp
-unsigned int port() const { return port_; }
-void set_port(unsigned int port) { port_ = port; }
+unsigned int port() const;
+void set_port(unsigned int port);
 ```
 
 ### 1.4 TCP超时时间(keep-alive)
@@ -44,8 +45,8 @@ void set_port(unsigned int port) { port_ = port; }
 如何客户端指定了`keep-alive`，且指定超时时间内没有再次发起请求，服务器端将主动断开连接。
 
 ```cpp
-unsigned int tcp_stream_timeout_ms() const { return tcp_stream_timeout_ms_; }
-void set_tcp_stream_timeout_ms(unsigned int timeout_ms) { tcp_stream_timeout_ms_ = timeout_ms; }
+unsigned int tcp_stream_timeout_ms() const;
+void set_tcp_stream_timeout_ms(unsigned int timeout_ms);
 ```
 
 ### 1.5 请求体(body)大小限制
@@ -55,26 +56,31 @@ void set_tcp_stream_timeout_ms(unsigned int timeout_ms) { tcp_stream_timeout_ms_
 如果请求体大小超过该值，将响应`413 (body limit exceeded)`状态码。
 
 ```cpp
-uint64_t body_limit() const { return body_limit_; }
-void set_body_limit(uint64_t body_limit) { body_limit_ = body_limit; }
+uint64_t body_limit() const;
+void set_body_limit(uint64_t body_limit);
 ```
 
-### 1.6 xxh64哈希算法种子值
-
-默认值`0xfffffff`
-
-```cpp
-uint64_t xxh64_seed() const { return xxh64_seed_; }
-void set_xxh64_seed(uint64_t seed) { xxh64_seed_ = seed; }
-```
-
-### 1.7 服务器版本号
+### 1.6 服务器版本号
 
 默认值`1.0.0`
 
 ```cpp
-const std::string& version() const { return version_; }
-void set_version(const std::string& version) { version_ = version; }
+const std::string& version() const;
+void set_version(const std::string& version);
+```
+
+### 1.7 是否记录用户请求
+
+默认值`true`
+
+```cpp
+bool log_access() const;
+void set_log_access(bool log_access);
+```
+
+```txt
+# 日志示例
+2024-04-08 18:13:56.633 [INF] ACCESS "POST /api/User/Login" -- 192.168.0.233 -- 200 21 31us
 ```
 
 ### 1.8 日志记录请求(ACCESS)时的详细程度
@@ -84,8 +90,8 @@ void set_version(const std::string& version) { version_ = version; }
 建议正式环境设为`false`，开发时有必要才设为`true`。
 
 ```cpp
-bool log_access_verbose() const { return log_access_verbose_; }
-void set_log_access_verbose(bool verbose) { log_access_verbose_ = verbose; }
+bool log_access_verbose() const;
+void set_log_access_verbose(bool verbose);
 ```
 
 ## 2. 从配置文件读取
@@ -112,10 +118,10 @@ JSON格式配置文件如下：
     "ip": "0.0.0.0",
     "port": 8099,
     "num_threads": 4,
-    "xxh64_seed": 1001,
     "version": "1.0.0",
     "tcp_stream_timeout_ms": 15000,
     "body_limit": 11534334,
-    "log_access_verbose": true
+    "log_access": true,
+    "log_access_verbose": false
 }
 ```
